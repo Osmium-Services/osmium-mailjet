@@ -1,6 +1,7 @@
 ---
 title: Send your site's email through Mailjet
 tags: email, mailjet, mail provider, smtp, sending, deliverability
+page: admin/settings/mailjet
 ---
 
 **Mailjet** sends your site's email, such as order confirmations and sign-in codes, through Mailjet's service instead of SMTP. It is useful where your hosting blocks outbound SMTP.
