@@ -104,6 +104,8 @@ class MailjetMailer implements PlainTextMailer
     /**
      * Mailjet reports a request failure as ErrorMessage, and a rejected
      * message as an Errors list with an ErrorMessage per entry.
+     *
+     * @param array<string, mixed>|null $decoded
      */
     private function errorMessage(?array $decoded, string $raw, int $httpCode): string
     {
