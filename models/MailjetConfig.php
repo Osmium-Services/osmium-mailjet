@@ -14,10 +14,10 @@ namespace Osmium\Services\Mailjet\Models;
  */
 class MailjetConfig
 {
-    private static ?object $config = null;
+    private static ?\stdClass $config = null;
     private static string $configPath = 'app/config/services/mailjet.json.php';
 
-    public static function get(): object
+    public static function get(): \stdClass
     {
         $configLoaded = self::$config !== null;
         if ($configLoaded) return self::$config;
@@ -30,7 +30,7 @@ class MailjetConfig
             return self::$config;
         }
 
-        $content = \file_get_contents($configFile);
+        $content = \file_get_contents($configFile) ?: '';
         $jsonStart = \strpos(haystack: $content, needle: '{');
 
         $noJsonFound = $jsonStart === false;
@@ -62,7 +62,7 @@ class MailjetConfig
         return ($config->apiKey ?? '') !== '' && ($config->secretKey ?? '') !== '';
     }
 
-    private static function defaults(): object
+    private static function defaults(): \stdClass
     {
         return (object) [
             'apiKey' => '',

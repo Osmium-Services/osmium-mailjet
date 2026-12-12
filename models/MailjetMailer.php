@@ -20,6 +20,7 @@ class MailjetMailer implements PlainTextMailer
 {
     private const SEND_URL = 'https://api.mailjet.com/v3.1/send';
 
+    /** @param \stdClass $config */
     public function __construct(private object $config) {}
 
     /**
@@ -73,7 +74,7 @@ class MailjetMailer implements PlainTextMailer
         ];
         $hasText = $textBody !== null;
         if ($hasText) $message['TextPart'] = $textBody;
-        $payload = \json_encode(['Messages' => [$message]]);
+        $payload = \json_encode(['Messages' => [$message]]) ?: '';
 
         $ch = \curl_init(self::SEND_URL);
         \curl_setopt_array($ch, [
